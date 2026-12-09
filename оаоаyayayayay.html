@@ -1,0 +1,1411 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="ARTEMPRO01MINE — разработчик, проекты и технологии">
+<title>ИТД</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#ffffff;
+    --surface:#f7f9fc;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#788596;
+    --border:#e8edf3;
+    --blue:#144dd7;
+    --shadow:0 8px 35px rgba(20,40,80,.045);
+}
+
+[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#101114;
+    --surface:#191b20;
+    --card:#252930;
+    --text:#f4f6fa;
+    --muted:#9299a6;
+    --border:#30343c;
+    --blue:#4c83ff;
+    --shadow:0 8px 35px rgba(0,0,0,.15);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:90px;
+    -webkit-text-size-adjust:100%;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,Arial,sans-serif;
+    transition:background .25s,color .25s;
+    overflow-x:hidden;
+    min-width:280px;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button,input{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+img,svg{
+    max-width:100%;
+}
+
+.container{
+    width:min(1080px,91%);
+    margin-inline:auto;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+/* HEADER */
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+    backdrop-filter:blur(15px);
+    -webkit-backdrop-filter:blur(15px);
+}
+
+nav{
+    min-height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+
+.logo{
+    color:var(--blue);
+    font-size:clamp(13px,3vw,21px);
+    font-weight:900;
+    letter-spacing:-.7px;
+    white-space:nowrap;
+    flex-shrink:0;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:clamp(8px,2vw,25px);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:clamp(10px,2.2vw,25px);
+}
+
+.nav-links a{
+    color:var(--muted);
+    font-size:12px;
+    font-weight:600;
+    transition:.2s;
+}
+
+.nav-links a:hover{
+    color:var(--blue);
+}
+
+.theme-btn{
+    width:40px;
+    height:40px;
+    flex-shrink:0;
+    border-radius:12px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--text);
+    font-size:19px;
+    transition:.2s;
+}
+
+.theme-btn:hover{
+    border-color:var(--blue);
+}
+
+/* HERO */
+
+.hero{
+    padding:clamp(65px,10vw,110px) 0 75px;
+}
+
+.hero-label{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 15px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:8px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:30px;
+}
+
+.dot{
+    width:8px;
+    height:8px;
+    background:#20c77a;
+    border-radius:50%;
+    box-shadow:0 0 12px #20c77a80;
+}
+
+/* ИМЯ ВСЕГДА В ОДНУ СТРОКУ */
+
+.hero h1{
+    font-size:clamp(20px,8.3vw,88px);
+    font-weight:900;
+    letter-spacing:-.065em;
+    line-height:1.15;
+    white-space:nowrap;
+    width:100%;
+    max-width:100%;
+    animation:appear .8s ease both;
+}
+
+.hero h1 .name{
+    color:var(--blue);
+    display:inline;
+}
+
+.hero-description{
+    max-width:560px;
+    color:var(--muted);
+    font-size:clamp(14px,1.5vw,16px);
+    line-height:1.9;
+    margin-top:25px;
+}
+
+.hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:32px;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:14px 21px;
+    border-radius:9px;
+    font-size:13px;
+    font-weight:750;
+    transition:.25s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+.btn-primary{
+    background:var(--blue);
+    color:white;
+}
+
+.btn-secondary{
+    background:var(--card);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+.hero-bottom{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:75px;
+    color:var(--muted);
+    font-size:11px;
+    letter-spacing:1px;
+    font-weight:600;
+}
+
+/* SECTIONS */
+
+section{
+    padding:clamp(55px,8vw,85px) 0;
+    border-top:1px solid var(--border);
+}
+
+.section-head{
+    margin-bottom:34px;
+}
+
+.eyebrow{
+    color:var(--blue);
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.section-title{
+    font-size:clamp(27px,4vw,42px);
+    letter-spacing:-2px;
+    font-weight:850;
+}
+
+.section-description{
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.9;
+    margin-top:12px;
+    max-width:600px;
+}
+
+/* ANIMATION */
+
+.reveal{
+    opacity:0;
+    transform:translateY(22px);
+    transition:opacity .65s,transform .65s;
+}
+
+.reveal.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* PROFILE */
+
+.profile-card{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    padding:28px;
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:15px;
+    box-shadow:var(--shadow);
+    transition:.25s;
+}
+
+.profile-card:hover{
+    border-color:var(--blue);
+}
+
+.avatar{
+    width:90px;
+    height:90px;
+    flex-shrink:0;
+    border-radius:15px;
+    object-fit:cover;
+    background:var(--surface);
+}
+
+.profile-info h3{
+    font-size:20px;
+    font-weight:800;
+    overflow-wrap:anywhere;
+}
+
+.profile-info p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:8px;
+}
+
+.profile-link{
+    display:inline-block;
+    color:var(--blue);
+    font-size:12px;
+    font-weight:750;
+    margin-top:13px;
+}
+
+/* STATS */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:15px;
+    margin-top:17px;
+}
+
+.stat-card{
+    min-width:0;
+    padding:25px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:var(--card);
+    box-shadow:var(--shadow);
+    transition:.25s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--blue);
+}
+
+.stat-icon{
+    font-size:20px;
+}
+
+.stat-number{
+    font-size:clamp(23px,3vw,32px);
+    font-weight:850;
+    color:var(--blue);
+    margin-top:13px;
+}
+
+.stat-label{
+    color:var(--muted);
+    font-size:12px;
+    margin-top:5px;
+}
+
+/* PROJECTS */
+
+.repo-search{
+    width:100%;
+    padding:16px 18px;
+    border-radius:10px;
+    background:var(--card);
+    border:1px solid var(--border);
+    color:var(--text);
+    outline:none;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
+}
+
+.repo-search:focus{
+    border-color:var(--blue);
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:17px;
+}
+
+.project{
+    min-width:0;
+    display:block;
+    padding:25px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    box-shadow:var(--shadow);
+    transition:.25s;
+}
+
+.project:hover{
+    transform:translateY(-5px);
+    border-color:var(--blue);
+}
+
+.project-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.project-icon{
+    display:grid;
+    place-items:center;
+    width:44px;
+    height:44px;
+    border-radius:11px;
+    background:var(--surface);
+    color:var(--blue);
+    font-size:21px;
+}
+
+.project-arrow{
+    color:var(--blue);
+    font-size:20px;
+}
+
+.project h3{
+    margin-top:20px;
+    font-size:17px;
+    overflow-wrap:anywhere;
+}
+
+.project-description{
+    margin-top:10px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    min-height:46px;
+}
+
+.project-footer{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    border-top:1px solid var(--border);
+    padding-top:16px;
+    margin-top:19px;
+    font-size:12px;
+}
+
+.project-language{
+    color:var(--blue);
+    font-weight:750;
+}
+
+.project-stats{
+    color:var(--muted);
+}
+
+.more-btn{
+    display:block;
+    margin:27px auto 0;
+    padding:14px 25px;
+    border:none;
+    border-radius:9px;
+    background:var(--blue);
+    color:white;
+    font-size:13px;
+    font-weight:750;
+    transition:.2s;
+}
+
+.more-btn:hover{
+    transform:translateY(-3px);
+}
+
+.loading{
+    grid-column:1/-1;
+    padding:35px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    text-align:center;
+    color:var(--muted);
+}
+
+.update-info{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:17px;
+}
+
+/* SKILLS */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.skill{
+    padding:13px 18px;
+    border-radius:9px;
+    background:var(--card);
+    border:1px solid var(--border);
+    font-size:13px;
+    font-weight:650;
+    transition:.2s;
+}
+
+.skill:hover{
+    color:var(--blue);
+    border-color:var(--blue);
+    transform:translateY(-3px);
+}
+
+/* CODE / ФИЛОСОФИЯ */
+
+.code-card{
+    overflow:hidden;
+    border-radius:14px;
+    background:#111a27;
+    color:#e1edfa;
+    box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.code-header{
+    display:flex;
+    justify-content:space-between;
+    padding:17px 22px;
+    background:#1b2939;
+    font-size:12px;
+    font-family:monospace;
+}
+
+.copy-btn{
+    background:none;
+    border:none;
+    color:#75c9ff;
+    font-size:11px;
+    font-weight:750;
+}
+
+pre{
+    padding:27px;
+    overflow-x:auto;
+    font-size:13px;
+    line-height:2;
+    font-family:monospace;
+}
+
+.code-blue{
+    color:#64c8ff;
+}
+
+.code-green{
+    color:#9cdbac;
+}
+
+/* SOCIALS */
+
+.social-section{
+    padding:75px 0;
+}
+
+.social-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:clamp(22px,4vw,38px);
+}
+
+.social-card h2{
+    font-size:clamp(24px,4vw,34px);
+    font-weight:850;
+    letter-spacing:-1.5px;
+}
+
+.social-card>p{
+    margin-top:13px;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.9;
+    max-width:550px;
+}
+
+.social-links{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+    margin-top:28px;
+}
+
+.social-link{
+    min-width:0;
+    position:relative;
+    padding:23px;
+    border-radius:12px;
+    background:var(--card);
+    border:1px solid var(--border);
+    transition:.25s;
+}
+
+.social-link:hover{
+    transform:translateY(-5px);
+    border-color:var(--blue);
+}
+
+.social-icon{
+    display:flex;
+    align-items:center;
+    color:#111;
+    margin-bottom:16px;
+}
+
+.social-icon svg{
+    display:block;
+    width:32px;
+    height:32px;
+}
+
+[data-theme="dark"] .social-icon{
+    color:#fff;
+}
+
+.itd-logo{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:-2px;
+    color:#000;
+}
+
+[data-theme="dark"] .itd-logo{
+    color:#fff;
+}
+
+.social-link strong{
+    display:block;
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+.social-link>span:not(.arrow){
+    color:var(--muted);
+    font-size:11px;
+}
+
+.social-link .arrow{
+    position:absolute;
+    top:22px;
+    right:22px;
+    color:var(--blue);
+    font-size:19px;
+}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--border);
+    padding:30px 0;
+}
+
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.footer-text{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* TABLET */
+
+@media(max-width:850px){
+    .nav-links{
+        gap:12px;
+    }
+
+    .nav-links a{
+        font-size:11px;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    .social-links{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+}
+
+/* PHONE */
+
+@media(max-width:600px){
+    .container{
+        width:92%;
+    }
+
+    nav{
+        min-height:65px;
+    }
+
+    .nav-links{
+        display:none;
+    }
+
+    .hero{
+        padding:70px 0 55px;
+    }
+
+    .hero h1{
+        font-size:8.3vw;
+        letter-spacing:-.065em;
+    }
+
+    .hero-label{
+        margin-bottom:25px;
+    }
+
+    .hero-description{
+        font-size:14px;
+    }
+
+    .hero-actions{
+        gap:9px;
+    }
+
+    .btn{
+        padding:13px 15px;
+        font-size:12px;
+    }
+
+    .hero-bottom{
+        margin-top:55px;
+        font-size:9px;
+    }
+
+    .projects{
+        grid-template-columns:1fr;
+    }
+
+    .profile-card{
+        padding:20px;
+        gap:18px;
+    }
+
+    .avatar{
+        width:75px;
+        height:75px;
+    }
+
+    .stat-card{
+        padding:19px;
+    }
+
+    .social-links{
+        grid-template-columns:1fr;
+    }
+
+    .social-card{
+        padding:23px;
+    }
+
+    .footer-content{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+}
+
+/* VERY SMALL PHONES */
+
+@media(max-width:350px){
+    .hero h1{
+        font-size:8vw;
+        letter-spacing:-.075em;
+    }
+
+    .logo{
+        font-size:12px;
+    }
+
+    .theme-btn{
+        width:36px;
+        height:36px;
+    }
+
+    .stat-card{
+        padding:14px;
+    }
+
+    .stat-number{
+        font-size:23px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms!important;
+        transition-duration:.01ms!important;
+        scroll-behavior:auto!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+
+<a class="logo" href="#top">ARTEMPRO01MINE</a>
+
+<div class="nav-right">
+<div class="nav-links">
+<a href="#about">Обо мне</a>
+<a href="#projects">Проекты</a>
+<a href="#skills">Навыки</a>
+<a href="#socials">Контакты</a>
+</div>
+
+<button class="theme-btn" id="themeBtn" aria-label="Переключить тему">☾</button>
+</div>
+
+</nav>
+</div>
+</header>
+
+<main class="container" id="top">
+
+<!-- ГЛАВНАЯ -->
+
+<div class="hero">
+
+<div class="hero-label">
+<span class="dot"></span>
+DEVELOPER · CREATOR
+</div>
+
+<h1>
+Привет,<br>
+<span class="name" id="heroName">ARTEMPRO01MINE</span>
+</h1>
+
+<p class="hero-description" id="heroBio">
+Люблю технологии, программирование и создание интересных проектов.
+Здесь собраны мои разработки, эксперименты и цифровые идеи.
+</p>
+
+<div class="hero-actions">
+<a href="#projects" class="btn btn-primary">Смотреть проекты ↗</a>
+<a href="https://github.com/ARTEMPRO01MINETEXNICK" target="_blank" rel="noopener" class="btn btn-secondary">Мой GitHub</a>
+</div>
+
+<div class="hero-bottom">
+<span>ARTEMPRO01MINETEXNICK</span>
+<span>WELCOME TO MY WEBSITE ↓</span>
+</div>
+
+</div>
+
+<!-- ПРОФИЛЬ -->
+
+<section id="about" class="reveal">
+
+<div class="section-head">
+<div class="eyebrow">01 / PROFILE</div>
+<h2 class="section-title">Обо мне</h2>
+<p class="section-description">
+Мой профиль и актуальная статистика GitHub.
+</p>
+</div>
+
+<div class="profile-card">
+
+<img class="avatar"
+id="avatar"
+src="https://github.com/ARTEMPRO01MINETEXNICK.png"
+alt="Аватар">
+
+<div class="profile-info">
+<h3>ARTEMPRO01MINE</h3>
+<p id="githubLogin">@ARTEMPRO01MINETEXNICK</p>
+<p id="githubBio">Разработчик</p>
+<a class="profile-link"
+href="https://github.com/ARTEMPRO01MINETEXNICK"
+target="_blank" rel="noopener">
+Открыть профиль GitHub ↗
+</a>
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<div class="stat-icon">📦</div>
+<div class="stat-number" id="statRepos">—</div>
+<div class="stat-label">Репозитории</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon">⭐</div>
+<div class="stat-number" id="statStars">—</div>
+<div class="stat-label">Звёзды</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon">🍴</div>
+<div class="stat-number" id="statForks">—</div>
+<div class="stat-label">Форки</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon">👥</div>
+<div class="stat-number" id="statFollowers">—</div>
+<div class="stat-label">Подписчики</div>
+</div>
+
+</div>
+</section>
+
+<!-- ПРОЕКТЫ -->
+
+<section id="projects" class="reveal">
+
+<div class="section-head">
+<div class="eyebrow">02 / PROJECTS</div>
+<h2 class="section-title">Мои проекты</h2>
+<p class="section-description">
+Мои публичные репозитории GitHub.
+Новые проекты автоматически появляются здесь.
+</p>
+</div>
+
+<input
+type="search"
+class="repo-search"
+id="repoSearch"
+placeholder="⌕  Поиск по проектам..."
+autocomplete="off">
+
+<div class="projects" id="projectsList">
+<div class="loading">Загружаем проекты...</div>
+</div>
+
+<button class="more-btn" id="showMore" hidden>
+Показать больше ↓
+</button>
+
+<div class="update-info" id="updateInfo">
+Подключение к GitHub...
+</div>
+
+</section>
+
+<!-- ТЕХНОЛОГИИ -->
+
+<section id="skills" class="reveal">
+
+<div class="section-head">
+<div class="eyebrow">03 / TECHNOLOGIES</div>
+<h2 class="section-title">Технологии</h2>
+<p class="section-description">
+Языки программирования, обнаруженные в моих публичных проектах.
+</p>
+</div>
+
+<div class="skills" id="skillsList">
+<div class="skill">Загрузка...</div>
+</div>
+
+</section>
+
+<!-- ФИЛОСОФИЯ / КОД БЕЗ ЗАГОЛОВКА -->
+
+<section id="code" class="reveal">
+
+<div class="code-card">
+
+<div class="code-header">
+<span>developer.js</span>
+<button class="copy-btn" id="copyBtn">COPY CODE</button>
+</div>
+
+<pre id="codeText"><span class="code-blue">const</span> developer = {
+    username: <span class="code-green">"ARTEMPRO01MINE"</span>,
+    status: <span class="code-green">"Developer"</span>,
+    platform: <span class="code-green">"GitHub"</span>,
+
+    create() {
+        return <span class="code-green">"Hello, World!"</span>;
+    }
+};
+
+console.log(developer.create());</pre>
+
+</div>
+
+</section>
+
+<!-- СОЦИАЛЬНЫЕ СЕТИ -->
+
+<section class="social-section reveal" id="socials">
+
+<div class="social-card">
+
+<div class="eyebrow">04 / FIND ME ONLINE</div>
+
+<h2>Найди меня в интернете.</h2>
+
+<p>
+Мои страницы, проекты и публикации.
+Буду рад видеть тебя на своих площадках!
+</p>
+
+<div class="social-links">
+
+<!-- GITHUB -->
+
+<a class="social-link"
+href="https://github.com/ARTEMPRO01MINETEXNICK"
+target="_blank" rel="noopener">
+
+<div class="social-icon">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.45 3.74 1.76.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.77 1.15 2.99 0 4.29-2.62 5.23-5.11 5.51.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z"/>
+</svg>
+</div>
+
+<span class="arrow">↗</span>
+<strong>GitHub</strong>
+<span>Мои проекты и исходный код</span>
+
+</a>
+
+<!-- YOUTUBE -->
+
+<a class="social-link"
+href="https://youtube.com/@artempro01mine?si=Yfl-UpUYszgjcqPe"
+target="_blank" rel="noopener">
+
+<div class="social-icon">
+<svg viewBox="0 0 24 24" fill="currentColor">
+<path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+</svg>
+</div>
+
+<span class="arrow">↗</span>
+<strong>YouTube</strong>
+<span>ARTEMPRO01MINE — мой канал</span>
+
+</a>
+
+<!-- ИТД -->
+
+<a class="social-link"
+href="https://xn--d1ah4a.com/@artempro01mine"
+target="_blank" rel="noopener">
+
+<div class="social-icon itd-logo">ИТД</div>
+
+<span class="arrow">↗</span>
+<strong>ИТД</strong>
+<span>Моя страница — смотреть</span>
+
+</a>
+
+</div>
+</div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container footer-content">
+<a class="logo" href="#top">ARTEMPRO01MINE</a>
+<span class="footer-text">Создано ARTEMPRO01MINE.</span>
+<a href="#top" class="profile-link">Наверх ↑</a>
+</div>
+</footer>
+
+<script>
+"use strict";
+
+const USERNAME = "ARTEMPRO01MINETEXNICK";
+const DISPLAY_NAME = "ARTEMPRO01MINE";
+const API = `https://api.github.com/users/${USERNAME}`;
+const $ = id => document.getElementById(id);
+
+let repos = [];
+let visibleCount = 6;
+let isLoading = false;
+
+// ТЕМА
+
+let theme = "light";
+
+try{
+    theme = localStorage.getItem("artem-theme") || "light";
+}catch(e){}
+
+function setTheme(value){
+    theme = value;
+    document.documentElement.dataset.theme = value;
+
+    $("themeBtn").textContent =
+        value === "dark" ? "☀" : "☾";
+
+    document.querySelector('meta[name="theme-color"]').content =
+        value === "dark" ? "#101114" : "#ffffff";
+
+    try{
+        localStorage.setItem("artem-theme",value);
+    }catch(e){}
+}
+
+setTheme(theme);
+
+$("themeBtn").addEventListener("click",()=>{
+    setTheme(theme === "light" ? "dark" : "light");
+});
+
+// БЕЗОПАСНЫЙ ТЕКСТ
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,char=>({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[char]);
+}
+
+function formatNumber(value){
+    return new Intl.NumberFormat("ru-RU").format(value || 0);
+}
+
+// GITHUB API
+
+async function githubFetch(url){
+    const response = await fetch(url);
+
+    if(!response.ok){
+        throw new Error("GitHub API: " + response.status);
+    }
+
+    return response.json();
+}
+
+// ПРОФИЛЬ
+
+async function loadProfile(){
+    const profile = await githubFetch(API);
+
+    $("avatar").src = profile.avatar_url;
+    $("githubLogin").textContent = "@" + profile.login;
+    $("githubBio").textContent = profile.bio || "Разработчик";
+    $("heroBio").textContent = profile.bio ||
+        "Люблю технологии, программирование и создание интересных проектов. Здесь собраны мои разработки, эксперименты и цифровые идеи.";
+
+    // Имя всегда фиксированное и заглавными буквами
+    $("heroName").textContent = DISPLAY_NAME;
+    $("statFollowers").textContent = formatNumber(profile.followers);
+}
+
+// ПРОЕКТЫ
+
+async function loadRepos(){
+    const data = await githubFetch(
+        API + "/repos?per_page=100&sort=updated"
+    );
+
+    if(!Array.isArray(data)){
+        throw new Error("Неверный ответ GitHub");
+    }
+
+    repos = data.sort((a,b)=>
+        new Date(b.updated_at) - new Date(a.updated_at)
+    );
+
+    $("statRepos").textContent = formatNumber(repos.length);
+
+    $("statStars").textContent = formatNumber(
+        repos.reduce((sum,r)=>sum+r.stargazers_count,0)
+    );
+
+    $("statForks").textContent = formatNumber(
+        repos.reduce((sum,r)=>sum+r.forks_count,0)
+    );
+
+    renderRepos();
+    renderLanguages();
+
+    $("updateInfo").textContent =
+        "GitHub обновлён: " +
+        new Date().toLocaleTimeString("ru-RU") +
+        " · Автообновление каждые 2 минуты";
+}
+
+// ОТОБРАЖЕНИЕ ПРОЕКТОВ
+
+function renderRepos(){
+    const query = $("repoSearch").value.trim().toLowerCase();
+
+    const filtered = repos.filter(repo=>
+        repo.name.toLowerCase().includes(query) ||
+        (repo.description || "").toLowerCase().includes(query) ||
+        (repo.language || "").toLowerCase().includes(query)
+    );
+
+    const displayed = filtered.slice(0,visibleCount);
+
+    if(!filtered.length){
+        $("projectsList").innerHTML =
+            '<div class="loading">Проекты не найдены.</div>';
+    }else{
+        $("projectsList").innerHTML = displayed.map(repo=>`
+            <a class="project"
+               href="${escapeHTML(repo.html_url)}"
+               target="_blank" rel="noopener">
+
+                <div class="project-top">
+                    <div class="project-icon">⌘</div>
+                    <span class="project-arrow">↗</span>
+                </div>
+
+                <h3>${escapeHTML(repo.name)}</h3>
+
+                <p class="project-description">
+                    ${escapeHTML(repo.description || "Публичный проект на GitHub.")}
+                </p>
+
+                <div class="project-footer">
+                    <span class="project-language">
+                        ${escapeHTML(repo.language || "Other")}
+                    </span>
+
+                    <span class="project-stats">
+                        ★ ${formatNumber(repo.stargazers_count)}
+                        &nbsp; · &nbsp;
+                        Forks ${formatNumber(repo.forks_count)}
+                    </span>
+                </div>
+            </a>
+        `).join("");
+    }
+
+    const remaining = filtered.length - displayed.length;
+
+    $("showMore").hidden = remaining <= 0;
+    $("showMore").textContent =
+        `Показать больше ↓ (${remaining})`;
+}
+
+// КНОПКА БОЛЬШЕ
+
+$("showMore").addEventListener("click",()=>{
+    visibleCount += 6;
+    renderRepos();
+});
+
+// ПОИСК
+
+$("repoSearch").addEventListener("input",()=>{
+    visibleCount = 6;
+    renderRepos();
+});
+
+// ЯЗЫКИ
+
+function renderLanguages(){
+    const counts = {};
+
+    repos.forEach(repo=>{
+        if(repo.language){
+            counts[repo.language] =
+                (counts[repo.language] || 0) + 1;
+        }
+    });
+
+    const languages = Object.entries(counts)
+        .sort((a,b)=>b[1]-a[1]);
+
+    $("skillsList").innerHTML = languages.length
+        ? languages.map(([name,count])=>`
+            <div class="skill" title="${count} репозиториев">
+                ${escapeHTML(name)}
+            </div>
+        `).join("")
+        : '<div class="skill">Пока нет данных</div>';
+}
+
+// КОПИРОВАНИЕ
+
+$("copyBtn").addEventListener("click",async()=>{
+    const button = $("copyBtn");
+
+    try{
+        await navigator.clipboard.writeText(
+            $("codeText").innerText
+        );
+        button.textContent = "СКОПИРОВАНО ✓";
+    }catch(e){
+        button.textContent = "НЕ УДАЛОСЬ";
+    }
+
+    setTimeout(()=>{
+        button.textContent = "COPY CODE";
+    },1700);
+});
+
+// АВТООБНОВЛЕНИЕ
+
+async function refreshRepos(){
+    if(isLoading) return;
+
+    isLoading = true;
+
+    try{
+        await loadRepos();
+    }catch(error){
+        console.error(error);
+        $("updateInfo").textContent =
+            "Не удалось обновить GitHub. Попробуем позже.";
+    }finally{
+        isLoading = false;
+    }
+}
+
+// ЗАПУСК
+
+async function start(){
+    try{
+        await Promise.all([
+            loadProfile(),
+            refreshRepos()
+        ]);
+    }catch(error){
+        console.error(error);
+
+        if(!repos.length){
+            $("projectsList").innerHTML =
+                '<div class="loading">Не удалось загрузить GitHub. Проверь интернет и обнови страницу.</div>';
+        }
+    }
+}
+
+start();
+
+// АВТОМАТИЧЕСКОЕ ОБНОВЛЕНИЕ
+
+setInterval(refreshRepos,120000);
+
+setInterval(()=>{
+    loadProfile().catch(console.error);
+},600000);
+
+// АНИМАЦИЯ ПРИ ПРОКРУТКЕ
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+},{threshold:0.08});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+    observer.observe(element);
+});
+</script>
+
+</body>
+</html>
